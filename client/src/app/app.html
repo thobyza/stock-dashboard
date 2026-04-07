@@ -1,0 +1,22 @@
+<header class="border-b border-slate-200 p-4">
+  <nav class="mx-auto flex max-w-6xl gap-4 text-sm">
+    <a routerLink="/" class="font-semibold">Dashboard</a>
+    <a routerLink="/indices" class="">Indices</a>
+    <a routerLink="/news" class="font-semibold">News</a>
+    <a routerLink="/stock/BBCA" class="font-semibold">Sample stock</a>
+  </nav>
+
+  <form class="flex gap-2" (submit)="submitSearch(); $event.preventDefault()">
+    <input
+      type="text"
+      name="symbol"
+      [(ngModel)]="searchSymbol"
+      placeholder="Search symbol (e.g. BBCA)"
+    />
+  </form>
+
+</header>
+
+<main class="mx-auto max-w-6xl p-4">
+  <router-outlet />
+</main>

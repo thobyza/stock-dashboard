@@ -1,0 +1,88 @@
+<section class="space-y-4">
+  <h1 class="text-2xl font-semibold text-slate-900">Stock Detail: {{ symbol }}</h1>
+  
+  @if (notFound) {
+    <div class="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-700">
+      Symbol "{{ symbol }}" was" not found
+    </div>
+  } @else {
+
+    @if (quote) {
+      <div class="rounded-lg border border-slate-200 p-4">
+        <h2 class="mb-2 text-lg font-semibold">Quote</h2>
+        <div class="grid gap-2 text-sm sm:grid-cols-2">
+          <p><span class="font-medium">Name:</span> {{ quote.name }}</p>
+          <p><span class="font-medium">Price:</span> {{ quote.price | currency:quote.currency:'symbol':'1.2-2' }}</p>
+          <p>
+            <span class="font-medium">Change:</span> 
+            <span [class.text-emerald-600]="quote.change >= 0"
+                  [class.text-rose-600]="quote.change < 0">
+              {{ quote.change }}
+            </span>
+          </p>
+          <p>
+            <span class="font-medium">Change (%):</span>
+            <span [ngClass]="{ 'text-emerald-600': quote.change >=0, 'text-rose-600': quote.change < 0}">
+              {{ quote.changePercent / 100 | percent:'1.2-2' }}
+            </span> 
+          </p>
+          <p><span class="font-medium">Volume:</span> {{ quote.volume | number }}</p>
+        </div> 
+      </div>
+    }
+
+    <div class="rounded-lg border border-slate-200 p-4">
+      <h2 class="mb-2 text-lg font-semibold">Fundamentals</h2>
+      @if (fundamentals) {
+        <div class="grid gap-2 text-sm sm:grid-cols-2">
+          <p><span class="font-medium">PBV:</span> {{ fundamentals.pbv }}</p>
+          <p><span class="font-medium">Market Cap:</span> {{ fundamentals.marketCap | number:'1.0-0' }}</p>
+          <p><span class="font-medium">PE:</span> {{ fundamentals.pe }}</p>
+          <p><span class="font-medium">EPS:</span> {{ fundamentals.eps }}</p>
+          <p><span class="font-medium">ROE:</span> {{ fundamentals.roe }}</p>
+          <p><span class="font-medium">Dividend Yield:</span> {{ (fundamentals.dividendYield ?? 0)/100 | percent:'1.2-2'}}</p>
+        </div>
+      } @else {
+        <p class="text-sm text-slate-500">No fundamentals data.</p>
+      }
+    </div>
+
+    <div class="rounded-lg border border-slate-200 p-4">
+      <h2 class="mb-2 text-lg font-semibold">Technicals</h2>
+      @if (technicals) {
+        <div class="grid gap-2 text-sm sm:grid-cols-2">
+          <p><span class="font-medium">MA20:</span> {{ technicals.ma20 }}</p>
+          <p><span class="font-medium">MA50:</span> {{ technicals.ma50 }}</p>
+          <p><span class="font-medium">MA200:</span> {{ technicals.ma100 }}</p>
+          <p><span class="font-medium">RSI(14):</span> {{ technicals.rsi14 }}</p>
+          <p><span class="font-medium">Stoch K:</span> {{ technicals.stochK }}</p>
+          <p><span class="font-medium">Stoch D:</span> {{ technicals.stochD }}</p>
+        </div>
+      } @else {
+        <p class="text-sm text-slate-500">No technical data.</p>
+      }
+    </div>
+
+    <div class="rounded-lg border border-slate-200 p-4">
+      <h2 class="mb-2 text-lg font-semibold">Related News</h2>
+      @if (relatedNews.length === 0) {
+        <p class="text-sm text-slate-500">No related news for this symbol.</p>
+      } @else {
+        <div class="space-y-2">
+          @for (item of relatedNews; track item.id) {
+            <a [href]="item.url" target="_blank" rel="noopener noreferrer" class="block hover:underline">
+              {{ item.title }}
+            </a>
+            <p class="text-xs text-slate-500">{{ item.source }} • {{ item.publishedAt | date:'d MMM y, HH:mm' }}</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div>
+      <span>*for later</span>
+      <!-- <span>Last Updated: {{ quote.updatedAt * 1000 | date:'medium' }}</span> -->
+    </div>
+  }
+
+</section>

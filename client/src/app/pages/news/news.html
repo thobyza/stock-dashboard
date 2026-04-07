@@ -1,0 +1,32 @@
+<section class="space-y-4">
+  <h1 class="text-2xl font-semibold text-slate-900">Market News</h1>
+  @if (newsItem.length === 0) {
+    <p class="text-sm text-slate-500">No news available.</p>
+  } @else {
+    @for (item of newsItem; track item.id) {
+      <article class="rounded-lg border border-slate-200 p-4">
+        <h2 class="text-base font-semibold text-slate-900">
+          <a [href]="item.url" target="_blank" rel="noopener noreferrer" class="hover:underline">
+            {{ item.title }}
+          </a>
+        </h2>
+
+        <p class="mt-1 text-xs text-slate-500">
+          {{ item.source }} • {{ item.publishedAt | date:'d MMM y, HH:mm'}}
+        </p>
+
+        <div class="mt-3 flex flex-wrap gap-2">
+          @for (symbol of item.relatedSymbols; track symbol) {
+            <a 
+              [routerLink]="['/stock', symbol]"
+              class="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-700 hover:bg-slate-200"
+            >
+              {{ symbol }}
+            </a>
+          }
+        </div>
+      </article>  
+    }
+  }
+
+</section>
